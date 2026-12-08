@@ -1,0 +1,64 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="{{.P.HTMLLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+{{if .Description}}<meta name="description" content="{{.Description}}">{{end}}
+<link rel="icon" href="{{.Base}}/_assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{.Base}}/_assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="{{.P.Name}}" href="{{.Base}}/feed.xml">
+<meta property="og:site_name" content="{{.P.Name}}">
+<meta property="og:title" content="{{.Title}}">
+<meta property="og:type" content="{{if .Article}}article{{else}}website{{end}}">
+{{if .OGImage}}<meta property="og:image" content="{{.OGImage}}">{{end}}
+{{if .JSONLD}}<script type="application/ld+json">{{.JSONLD}}</script>{{end}}
+</head>
+<body class="header-{{.P.Theme.HeaderStyle}} layout-{{.P.Theme.HomeLayout}} card-{{.P.Theme.CardStyle}} nav-{{.P.Theme.NavStyle}} art-{{.P.Theme.ArticleLayout}} cimg-{{.P.Theme.CardImage}} foot-{{.P.Theme.Footer}} head-{{.P.Theme.Heading}} dens-{{.P.Theme.Density}} quote-{{.P.Theme.Quote}} gal-{{.P.Theme.Gallery}}{{if .P.Theme.DropCap}} dropcap{{end}}{{if not .P.Theme.Summaries}} nosum{{end}}">
+{{if .Ticker}}<div class="ticker"><div class="wrap"><strong>{{.T "latest"}}</strong>{{range .Ticker}}<a href="{{.URL}}">{{.Item.Headline}}</a>{{end}}</div></div>{{end}}
+{{if eq .P.Theme.HeaderStyle "masthead"}}<div class="topbar"><div class="wrap"><span>{{.Today}}</span><span>{{range .P.Pages}}<a href="{{$.PageURL .Slug}}">{{.Title}}</a>{{end}}</span></div></div>{{end}}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{.Base}}/"><img src="{{.Base}}/_assets/logo.svg" alt="" width="36" height="36"><span>{{.P.Name}}</span></a>
+    <nav class="nav" aria-label="{{.T "categories"}}">
+      <a href="{{.Base}}/">{{.T "home"}}</a>
+      {{range .P.Categories}}{{$subs := $.Subs .Key}}{{if $subs}}<span class="nav-item"><a href="{{$.SectionURL .Path}}">{{.Label}}</a><span class="drop">{{range $subs}}<a href="{{$.SectionURL .Path}}">{{.Label}}</a>{{end}}</span></span>{{else}}<a href="{{$.SectionURL .Path}}">{{.Label}}</a>{{end}}{{end}}
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+{{template "content" .}}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-cols">
+      {{if not .P.Flat}}<nav><strong>{{.T "categories"}}</strong>{{range .P.Categories}}<a href="{{$.SectionURL .Path}}">{{.Label}}</a>{{end}}</nav>{{end}}
+      <nav><strong>{{.P.Name}}</strong>{{range .P.Pages}}<a href="{{$.PageURL .Slug}}">{{.Title}}</a>{{end}}</nav>
+    </div>
+    <nav class="footer-nav">
+      <a href="{{.Base}}/news">{{.T "news"}}</a>
+      {{range .P.Pages}}<a href="{{$.PageURL .Slug}}">{{.Title}}</a>{{end}}
+    </nav>
+    <p>© {{.Year}} {{.P.Name}} · {{.P.CityName}}, {{.P.CountryName}} · {{.T "rights"}}</p>
+  </div>
+</footer>
+</body>
+</html>{{end}}
+
+{{define "crumbs"}}{{if .Crumbs}}<nav class="crumbs" aria-label="breadcrumb">{{range $i, $c := .Crumbs}}{{if $i}}<span class="sep">›</span>{{end}}{{if $c.URL}}<a href="{{$c.URL}}">{{$c.Label}}</a>{{else}}<span>{{$c.Label}}</span>{{end}}{{end}}</nav>{{end}}{{end}}
+
+{{define "card"}}<article class="card{{if .Lead}} lead{{end}}">
+  <a class="card-img" href="{{.URL}}"><img src="{{.Img}}" alt="" loading="lazy" width="1200" height="675"></a>
+  <div class="card-body">
+    <a class="kicker" href="{{.CatURL}}">{{.Item.SectionLabel}}</a>
+    <h2><a href="{{.URL}}">{{.Item.Headline}}</a></h2>
+    <p class="summary">{{.Item.Summary}}</p>
+    <p class="meta">{{.T "by"}} {{.Item.Author}} · <time datetime="{{.ISO}}">{{.DateLabel}}</time></p>
+  </div>
+</article>{{end}}
+
+{{define "pager"}}{{if or .HasPrev .HasNext}}<nav class="pager">
+  {{if .HasPrev}}<a rel="prev" href="{{.PrevURL}}">← {{.T "prev"}}</a>{{end}}
+  <span>{{.T "page"}} {{.PageNo}} / {{.Pages}}</span>
+  {{if .HasNext}}<a rel="next" href="{{.NextURL}}">{{.T "next"}} →</a>{{end}}
+</nav>{{end}}{{end}}

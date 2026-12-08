@@ -1,0 +1,29 @@
+{{define "content"}}
+<article class="page page-{{.Page.Slug}}">
+  <h1 class="page-title">{{.Page.Title}}</h1>
+  {{range .Page.Paragraphs}}<p>{{.}}</p>{{end}}
+
+  {{if .Page.Staff}}
+  <ul class="staff">
+    {{range .Page.Staff}}<li><img src="{{$.Base}}/_img/avatar/{{.Seed}}.{{$.P.URLs.ImageExt}}" alt="" width="120" height="68"><strong>{{.Name}}</strong><span>{{.Role}}</span>{{if $.P.Flat}}{{else}}<em>{{.Covers}}</em>{{end}}</li>{{end}}
+  </ul>
+  {{end}}
+
+  {{if .Page.Gallery}}
+  <ul class="gallery">
+    {{range .Page.Gallery}}<li><figure><img src="{{$.Base}}/_img/gallery/{{.Seed}}.{{$.P.URLs.ImageExt}}" alt="{{.Caption}}" loading="lazy" width="1200" height="675"><figcaption>{{.Caption}}</figcaption></figure></li>{{end}}
+  </ul>
+  {{end}}
+
+  {{with .Page.Contact}}
+  <address class="contact">
+    <dl>
+      <dt>{{$.T "address"}}</dt><dd class="adr">{{.Address}}<br>{{.Country}}</dd>
+      <dt>{{$.T "phone"}}</dt><dd><a href="tel:{{$.Tel}}">{{.Phone}}</a></dd>
+      <dt>{{$.T "email"}}</dt><dd><a href="mailto:{{.Email}}">{{.Email}}</a></dd>
+      <dt>{{$.T "hours"}}</dt><dd>{{.Hours}}</dd>
+    </dl>
+  </address>
+  {{end}}
+</article>
+{{end}}

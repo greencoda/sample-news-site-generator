@@ -1,0 +1,3 @@
+[tools]
+golangci-lint = "v2.15.0"
+mockery = "v3.9.0"

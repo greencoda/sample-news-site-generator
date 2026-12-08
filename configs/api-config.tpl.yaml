@@ -1,0 +1,25 @@
+app:
+  releaseStage: "local"
+  logSettings:
+    format: "text"
+    level: "debug"
+    logServiceCalls: "true"
+
+server:
+  port: 8080
+  allowCredentials: true
+  allowedHeaders: ["*"]
+  allowedMethods:
+    - GET
+    - HEAD
+    - OPTIONS
+  allowedOrigins:
+    - "*"
+  exposedHeaders: ["*"]
+  maxAge: "12h"
+
+site:
+  historyMonths: 4
+  maxArticlesPerDay: 10
+  articlesPerPage: 12
+  feedSize: 30

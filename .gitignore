@@ -1,0 +1,11 @@
+*.out
+/vendor
+bin/
+dist/
+configs/*.yaml
+!configs/*.tpl.yaml
+.idea
+.vscode
+.claude
+*.coverprofile
+*.DS_STORE

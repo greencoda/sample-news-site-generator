@@ -1,0 +1,25 @@
+{{define "content"}}
+<div class="article-wrap">
+<article class="article">
+  {{template "crumbs" .}}
+  <a class="kicker" href="{{.CatURL}}">{{.Article.SectionLabel}}</a>
+  <h1>{{.Article.Headline}}</h1>
+  <p class="meta">{{.T "by"}} {{.Article.Author}} · <time datetime="{{.ISO}}">{{.DateLabel}}</time></p>
+  <p class="lede">{{.Article.Summary}}</p>
+  <figure><img src="{{.HeroImg}}" alt="{{.Article.Headline}}" width="1200" height="675"></figure>
+  <div class="body">
+  {{range $i, $p := .Article.Paragraphs}}
+    <p>{{$p}}</p>
+    {{if eq $i $.Article.QuoteAfter}}<blockquote>{{$.Article.Quote}}</blockquote>{{end}}
+  {{end}}
+  </div>
+  <p class="tags">{{range .Article.Tags}}<span class="tag">{{.}}</span>{{end}}</p>
+</article>
+{{if .Related}}
+<section class="related">
+  <h2>{{.T "related"}}</h2>
+  <div class="feed">{{range .Related}}{{template "card" .}}{{end}}</div>
+</section>
+{{end}}
+</div>
+{{end}}

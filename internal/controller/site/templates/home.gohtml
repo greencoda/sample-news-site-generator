@@ -1,0 +1,20 @@
+{{define "content"}}
+{{if eq .P.Theme.HomeLayout "sidebar"}}
+<div class="home-grid">
+<section class="feed">
+{{range .Cards}}{{template "card" .}}{{end}}
+</section>
+<aside class="sidebar">
+  <h2>{{.T "latest"}}</h2>
+  <ol>{{range $i, $c := .Cards}}{{if lt $i 8}}<li><a href="{{$c.URL}}">{{$c.Item.Headline}}</a><time datetime="{{$c.ISO}}">{{$c.DateLabel}}</time></li>{{end}}{{end}}</ol>
+  {{if not .P.Flat}}<h2>{{.T "categories"}}</h2>
+  <ul>{{range .P.Categories}}<li><a href="{{$.SectionURL .Path}}">{{.Label}}</a></li>{{end}}</ul>{{end}}
+</aside>
+</div>
+{{else}}
+<section class="feed">
+{{range .Cards}}{{template "card" .}}{{end}}
+</section>
+{{end}}
+<p class="more"><a href="{{.Base}}/news">{{.T "news"}} →</a></p>
+{{end}}

@@ -1,0 +1,9 @@
+{{define "content"}}
+{{template "crumbs" .}}
+<h1 class="page-title">{{.Heading}}</h1>
+{{if .SubNav}}<nav class="subnav">{{range .SubNav}}<a{{if .Active}} class="on"{{end}} href="{{.URL}}">{{.Label}}</a>{{end}}</nav>{{end}}
+<section class="feed">
+{{range .Cards}}{{template "card" .}}{{end}}
+</section>
+{{template "pager" .}}
+{{end}}
